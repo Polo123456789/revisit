@@ -35,6 +35,7 @@ const el = {
   visitForm: document.querySelector("#visitForm"),
   visitTitle: document.querySelector("#visitTitle"),
   visitNotesInput: document.querySelector("#visitNotesInput"),
+  cancelVisitBtn: document.querySelector("#cancelVisitBtn"),
   detailDialog: document.querySelector("#detailDialog"),
   detailForm: document.querySelector("#detailForm"),
   detailNameInput: document.querySelector("#detailNameInput"),
@@ -42,6 +43,7 @@ const el = {
   detailStreetInput: document.querySelector("#detailStreetInput"),
   detailNotesInput: document.querySelector("#detailNotesInput"),
   detailMeta: document.querySelector("#detailMeta"),
+  cancelDetailBtn: document.querySelector("#cancelDetailBtn"),
   deletePersonBtn: document.querySelector("#deletePersonBtn"),
   toast: document.querySelector("#toast")
 };
@@ -77,7 +79,9 @@ function bindEvents() {
   el.exportBtn.addEventListener("click", exportBackup);
   el.importInput.addEventListener("change", importBackup);
   el.visitForm.addEventListener("submit", saveQuickVisit);
+  el.cancelVisitBtn.addEventListener("click", () => el.visitDialog.close());
   el.detailForm.addEventListener("submit", savePersonDetail);
+  el.cancelDetailBtn.addEventListener("click", () => el.detailDialog.close());
   el.deletePersonBtn.addEventListener("click", deleteSelectedPerson);
 }
 
@@ -362,7 +366,7 @@ function openVisitDialog(personId) {
 
 async function saveQuickVisit(event) {
   event.preventDefault();
-  if (!selectedVisitPerson || el.visitForm.returnValue === "cancel") return;
+  if (!selectedVisitPerson) return;
 
   const now = new Date().toISOString();
   const person = {
@@ -400,7 +404,7 @@ function openDetailDialog(personId) {
 
 async function savePersonDetail(event) {
   event.preventDefault();
-  if (!selectedDetailPerson || el.detailForm.returnValue === "cancel") return;
+  if (!selectedDetailPerson) return;
 
   const name = el.detailNameInput.value.trim();
   if (!name) {
