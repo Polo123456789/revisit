@@ -8,7 +8,7 @@
   "theme_color": "#275c53",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='24' fill='%23275c53'/%3E%3Cpath d='M96 34c-24 0-43 19-43 43 0 32 43 81 43 81s43-49 43-81c0-24-19-43-43-43zm0 59a16 16 0 1 1 0-32 16 16 0 0 1 0 32z' fill='white'/%3E%3C/svg%3E",
+      "src": "icon.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
