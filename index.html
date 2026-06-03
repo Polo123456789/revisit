@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#275c53">
+    <title>Revisitas</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Registro local</p>
+          <h1>Revisitas</h1>
+        </div>
+        <button id="refreshNearbyBtn" class="icon-button" type="button" title="Actualizar cercanas" aria-label="Actualizar cercanas">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <main>
+        <section id="tab-home" class="view active" aria-labelledby="nav-home">
+          <div class="section-head">
+            <div>
+              <h2>Inicio</h2>
+              <p>Personas dentro de 500 m desde tu ubicación actual.</p>
+            </div>
+            <button id="goNewBtn" class="primary-button" type="button">Nueva persona</button>
+          </div>
+
+          <div id="locationStatus" class="status-card">Pulsa actualizar para buscar personas cercanas.</div>
+          <div id="nearbyList" class="list"></div>
+        </section>
+
+        <section id="tab-new" class="view" aria-labelledby="nav-new">
+          <div class="section-head">
+            <div>
+              <h2>Nueva persona</h2>
+              <p>El GPS con precisión de 25 m o menos es obligatorio.</p>
+            </div>
+          </div>
+
+          <form id="personForm" class="form-card">
+            <label>
+              Nombre
+              <input id="nameInput" name="name" autocomplete="name" required>
+            </label>
+            <div class="two-col">
+              <label>
+                Casa
+                <input id="houseInput" name="house" autocomplete="off">
+              </label>
+              <label>
+                Calle
+                <input id="streetInput" name="street" autocomplete="street-address">
+              </label>
+            </div>
+            <label>
+              Nota actual
+              <textarea id="notesInput" name="notes" rows="4"></textarea>
+            </label>
+            <div class="gps-box">
+              <button id="captureGpsBtn" class="secondary-button" type="button">Usar mi ubicación actual</button>
+              <div id="gpsStatus" class="muted">Sin ubicación capturada.</div>
+            </div>
+            <button class="primary-button full" type="submit">Guardar persona</button>
+          </form>
+        </section>
+
+        <section id="tab-stats" class="view" aria-labelledby="nav-stats">
+          <div class="section-head">
+            <div>
+              <h2>Estadísticas</h2>
+              <p>Actividad del mes actual y personas atrasadas.</p>
+            </div>
+          </div>
+          <div id="statsGrid" class="stats-grid"></div>
+          <h3 class="subhead">Sin visitar por 30 días o más</h3>
+          <div id="overdueList" class="list"></div>
+        </section>
+
+        <section id="tab-people" class="view" aria-labelledby="nav-people">
+          <div class="section-head">
+            <div>
+              <h2>Personas</h2>
+              <p>Busca, edita, registra visitas y gestiona respaldos.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Buscar por nombre o calle">
+            <button id="exportBtn" class="secondary-button" type="button">Exportar</button>
+            <label class="file-button">
+              Importar
+              <input id="importInput" type="file" accept="application/json">
+            </label>
+          </div>
+          <div id="peopleList" class="list"></div>
+        </section>
+      </main>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button id="nav-home" class="tab active" type="button" data-tab="home">Inicio</button>
+        <button id="nav-new" class="tab" type="button" data-tab="new">Nueva</button>
+        <button id="nav-stats" class="tab" type="button" data-tab="stats">Estadísticas</button>
+        <button id="nav-people" class="tab" type="button" data-tab="people">Personas</button>
+      </nav>
+    </div>
+
+    <dialog id="visitDialog">
+      <form id="visitForm" method="dialog" class="dialog-card">
+        <h2 id="visitTitle">Registrar revisita</h2>
+        <label>
+          Nota actual
+          <textarea id="visitNotesInput" rows="5"></textarea>
+        </label>
+        <menu>
+          <button value="cancel" class="secondary-button" type="submit">Cancelar</button>
+          <button id="saveVisitBtn" value="default" class="primary-button" type="submit">Guardar visita</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="detailDialog">
+      <form id="detailForm" method="dialog" class="dialog-card">
+        <h2>Detalle</h2>
+        <label>
+          Nombre
+          <input id="detailNameInput" required>
+        </label>
+        <div class="two-col">
+          <label>
+            Casa
+            <input id="detailHouseInput">
+          </label>
+          <label>
+            Calle
+            <input id="detailStreetInput">
+          </label>
+        </div>
+        <label>
+          Nota actual
+          <textarea id="detailNotesInput" rows="5"></textarea>
+        </label>
+        <div id="detailMeta" class="muted"></div>
+        <menu class="split-actions">
+          <button id="deletePersonBtn" class="danger-button" value="delete" type="button">Borrar</button>
+          <span></span>
+          <button value="cancel" class="secondary-button" type="submit">Cerrar</button>
+          <button id="saveDetailBtn" value="default" class="primary-button" type="submit">Guardar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
