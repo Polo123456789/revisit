@@ -314,6 +314,9 @@ function renderStats() {
 function personCard(person, options = {}) {
   const address = [person.house, person.street].filter(Boolean).join(", ") || "Sin dirección";
   const distance = Number.isFinite(options.distance) ? `<span>${formatDistance(options.distance)}</span>` : "";
+  const mapsButton = hasValidCoordinates(person)
+    ? `<a class="secondary-button map-button" href="${googleMapsUrl(person)}" target="_blank" rel="noopener noreferrer">Ver en Maps</a>`
+    : "";
   const detailButton = options.detail
     ? `<button class="secondary-button" type="button" data-detail="${person.id}">Editar</button>`
     : "";
@@ -331,6 +334,7 @@ function personCard(person, options = {}) {
       ${person.notes ? `<div>${escapeHtml(person.notes)}</div>` : ""}
       <div class="row-actions">
         <button class="primary-button" type="button" data-visit="${person.id}">Registrar revisita</button>
+        ${mapsButton}
         ${detailButton}
       </div>
     </article>
@@ -529,6 +533,16 @@ function distanceMeters(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return earthRadius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function hasValidCoordinates(person) {
+  return Number.isFinite(person.latitude) && Number.isFinite(person.longitude);
+}
+
+function googleMapsUrl(person) {
+  const latitude = encodeURIComponent(person.latitude);
+  const longitude = encodeURIComponent(person.longitude);
+  return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
 }
 
 function formatDistance(meters) {

@@ -27,7 +27,8 @@ body {
 
 button,
 input,
-textarea {
+textarea,
+a {
   font: inherit;
 }
 
@@ -153,6 +154,15 @@ h3,
   font-weight: 700;
 }
 
+.secondary-button {
+  text-decoration: none;
+}
+
+.map-button {
+  display: inline-grid;
+  place-items: center;
+}
+
 .primary-button {
   background: var(--primary);
   color: #fff;
@@ -275,7 +285,8 @@ textarea {
   flex-wrap: wrap;
 }
 
-.row-actions button {
+.row-actions button,
+.row-actions a {
   flex: 1 1 130px;
 }
 
